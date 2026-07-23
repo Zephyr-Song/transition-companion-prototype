@@ -28,3 +28,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local agent working memory (notes, partial credentials) — keep out of the repo
+.workbuddy/

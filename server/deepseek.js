@@ -1,6 +1,6 @@
 import { agentToolDefinitions, executeAgentTool } from './agent-tools.js'
 
-const DEEPSEEK_ENDPOINT = 'https://api.deepseek.com/chat/completions'
+const DEEPSEEK_ENDPOINT = 'https://ws-rpz6r7sem6fuiceu.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions'
 const DEEPSEEK_MODEL = 'deepseek-v4-pro'
 const MAX_MESSAGE_LENGTH = 6000
 const MAX_MATERIAL_LENGTH = 18000
@@ -224,11 +224,11 @@ export async function processDeepSeekRequest(payload, apiKey, fetchImpl = fetch)
       },
       body: JSON.stringify({
         model: DEEPSEEK_MODEL,
+        enable_thinking: false,
         messages: [
           { role: 'system', content: `${baseSafetyPrompt}\n\n${taskPrompts[task]}\n\nMood adaptation: ${moodAdaptations[context.dailyMood] || 'No mood was provided. Use the default calm, concise interaction style.'}` },
           { role: 'user', content: userContent },
         ],
-        thinking: { type: 'disabled' },
         ...(task === 'orchestrate'
           ? {
               tools: agentToolDefinitions.map((tool) => ({
